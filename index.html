@@ -99,6 +99,32 @@ nav {
 nav a:hover {
   color: #d9b45b !important;
 }
+
+/* MEMPERBESAR FOTO ARMADA */
+.fleet-card img {
+  display: block;
+  width: 100% !important;
+  height: 190px !important;
+  object-fit: contain !important;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+}
+
+.fleet-card {
+  min-height: 280px;
+  padding: 16px !important;
+}
+
+@media (max-width: 650px) {
+  .fleet-card img {
+    height: 155px !important;
+  }
+
+  .fleet-card {
+    min-height: 235px;
+    padding: 12px !important;
+  }
+}
 </style></head><body>
 <header class="topbar"><a class="brand" href="#beranda">
 <img src="rahayu-logistic-logo-1.png" alt="Rahayu Logistic Fast Safe Trusted" style="height:65px;width:auto;max-width:100%;object-fit:contain;">
