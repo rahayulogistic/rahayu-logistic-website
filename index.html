@@ -101,16 +101,16 @@ nav a:hover {
 }
 
 
-/* PERBAIKAN TAMPILAN ARMADA */
+/* PERBAIKAN FOTO DAN KARTU ARMADA */
 .fleet-card {
-  height: 280px !important;
-  min-height: 280px !important;
-  padding: 14px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 10px !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   overflow: hidden;
 }
 
@@ -118,26 +118,31 @@ nav a:hover {
   display: block;
   width: 100% !important;
   max-width: 100% !important;
-  height: 150px !important;
+  height: 165px !important;
   object-fit: contain !important;
   margin: 0 auto !important;
+  border-radius: 12px;
 }
 
 .fleet-card h3 {
-  margin: 0 !important;
+  margin: 4px 0 !important;
+  font-size: 17px;
 }
 
 @media (max-width: 650px) {
   .fleet-card {
-    height: 235px !important;
-    min-height: 235px !important;
-    padding: 10px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 8px !important;
   }
 
   .fleet-card img {
-    height: 125px !important;
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
   }
 }
+
 
 </style></head><body>
 <header class="topbar"><a class="brand" href="#beranda">
