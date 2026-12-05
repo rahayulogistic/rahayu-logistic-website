@@ -30,6 +30,129 @@ h2{color:#102e55;font-size:28px;margin-bottom:20px}
 footer{background:#071c3b;color:white;text-align:center;padding:30px 15px}
 footer p{margin:6px}
 @media(max-width:600px){.hero h1{font-size:29px}header{justify-content:center}nav{text-align:center}nav a{margin:5px;font-size:12px}}
+
+/* PENYEMPURNAAN RAHAYU LOGISTIC */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  color: #ffffff;
+  background: #f3f5f8;
+}
+
+header {
+  background: #071b3b;
+  padding: 22px 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+header > div:first-child {
+  border-radius: 12px;
+  margin: 10px auto;
+}
+
+header img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 15px 5px;
+}
+
+nav a {
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #e5bd65;
+}
+
+.hero {
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #071b3b, #174779);
+}
+
+.hero h1 {
+  line-height: 1.25;
+  letter-spacing: 1px;
+}
+
+.btn {
+  background: linear-gradient(135deg, #f1d18a, #c99732);
+  color: #071b3b;
+  border-radius: 12px;
+  padding: 17px 30px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.18);
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 65px 7%;
+}
+
+h2 {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.item {
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+}
+
+footer {
+  background: #061333;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 65px 18px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  section {
+    padding: 45px 5%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+}
 </style>
 </head>
 <body>
