@@ -279,6 +279,44 @@ nav a:hover {
     height: 145px !important;
   }
 }
+
+/* KOREKSI FOTO ARMADA - TAMPILKAN TRUK UTUH */
+.fleet-card {
+  height: 225px !important;
+  min-height: 225px !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.fleet-card img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 125px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  flex: none !important;
+  margin: 0 !important;
+}
+
+.fleet-card h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 650px) {
+  .fleet-card {
+    height: 205px !important;
+    min-height: 205px !important;
+  }
+
+  .fleet-card img {
+    height: 115px !important;
+  }
+}
 </style></head><body>
 <header class="topbar"><a class="brand" href="#beranda">
 <img src="rahayu-logistic-logo-1.png" alt="Rahayu Logistic Fast Safe Trusted" style="height:65px;width:auto;max-width:100%;object-fit:contain;">
