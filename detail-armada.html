@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Armada - Rahayu Logistic</title>
+<style>
+:root {
+  --navy:#071a38;
+  --gold:#c9a34a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f7f8fa;
+  color:#17243a;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:22px 16px;
+  text-align:center;
+  border-bottom:4px solid var(--gold);
+}
+header h2 {margin:0}
+main {
+  max-width:650px;
+  margin:30px auto;
+  padding:20px;
+}
+.card {
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  box-shadow:0 4px 18px #00000012;
+}
+.vehicle-photo {
+  width:100%;
+  height:250px;
+  object-fit:contain;
+  display:block;
+  margin-bottom:20px;
+}
+h1 {color:var(--navy);text-align:center}
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:20px 0;
+}
+td {
+  padding:13px 8px;
+  border-bottom:1px solid #e5e5e5;
+}
+td:last-child {
+  text-align:right;
+  font-weight:bold;
+}
+.buttons {
+  display:grid;
+  gap:12px;
+  margin-top:24px;
+}
+.btn {
+  display:block;
+  text-align:center;
+  padding:15px;
+  border-radius:8px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+.wa1 {background:#168b55}
+.wa2 {background:#087c69}
+.back {
+  display:block;
+  text-align:center;
+  margin-top:22px;
+  color:var(--navy);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>RAHAYU LOGISTIC</h2>
+  <small>Fast • Safe • Trusted</small>
+</header>
+
+<main>
+<div class="card">
+  <img id="foto" class="vehicle-photo" src="blindvan.png" alt="Foto kendaraan">
+
+  <h1 id="nama">BlindVan</h1>
+
+  <table>
+    <tr><td>Kapasitas muatan</td><td id="kapasitas"></td></tr>
+    <tr><td>Panjang</td><td id="panjang"></td></tr>
+    <tr><td>Lebar</td><td id="lebar"></td></tr>
+    <tr><td>Tinggi</td><td id="tinggi"></td></tr>
+  </table>
+
+  <p>Hubungi Rahayu Logistic untuk pemesanan dan informasi pengiriman barang Anda.</p>
+
+  <div class="buttons">
+    <a id="wa1" class="btn wa1" target="_blank">WhatsApp 1</a>
+    <a id="wa2" class="btn wa2" target="_blank">WhatsApp 2</a>
+  </div>
+
+  <a class="back" href="index.html#armada">← Kembali ke Armada Kami</a>
+</div>
+</main>
+
+<script>
+const armada = {
+  blindvan: {
+    nama:"BlindVan", foto:"blindvan.png",
+    kapasitas:"600 kg",
+    panjang:"2,1 m", lebar:"1,5 m", tinggi:"1,2 m"
+  },
+  pickupbox: {
+    nama:"Pickup Box", foto:"pickup-box.png",
+    kapasitas:"1 ton",
+    panjang:"2,4 m", lebar:"1,6 m", tinggi:"1,2 m"
+  },
+  pickupbak: {
+    nama:"Pickup Bak", foto:"pickup-bak.png",
+    kapasitas:"800 kg",
+    panjang:"2 m", lebar:"1,6 m", tinggi:"1,2 m"
+  },
+  cdebak: {
+    nama:"CDE Bak", foto:"cde-bak.png",
+    kapasitas:"2,5 ton",
+    panjang:"3,1 m", lebar:"1,7 m", tinggi:"1,7 m"
+  },
+  cdebox: {
+    nama:"CDE Box", foto:"cde-box.png",
+    kapasitas:"2 ton",
+    panjang:"3,1 m", lebar:"1,7 m", tinggi:"1,7 m"
+  },
+  cddbak: {
+    nama:"CDD Bak", foto:"cdd-bak.png",
+    kapasitas:"5 ton",
+    panjang:"4,5 m", lebar:"2 m", tinggi:"2 m"
+  },
+  cddbox: {
+    nama:"CDD Box", foto:"cdd-box.png",
+    kapasitas:"5 ton",
+    panjang:"4,5 m", lebar:"2 m", tinggi:"2 m"
+  }
+};
+
+const pilihan = new URLSearchParams(location.search)
+  .get("kendaraan") || "blindvan";
+const data = armada[pilihan] || armada.blindvan;
+
+document.getElementById("nama").textContent=data.nama;
+document.getElementById("foto").src=data.foto;
+document.getElementById("foto").alt=data.nama;
+document.getElementById("kapasitas").textContent=data.kapasitas;
+document.getElementById("panjang").textContent=data.panjang;
+document.getElementById("lebar").textContent=data.lebar;
+document.getElementById("tinggi").textContent=data.tinggi;
+
+const pesan=encodeURIComponent(
+  "Halo Rahayu Logistic, saya ingin memesan kendaraan "+data.nama
+);
+document.getElementById("wa1").href=
+  "https://wa.me/6281563400823?text="+pesan;
+document.getElementById("wa2").href=
+  "https://wa.me/6282114346883?text="+pesan;
+</script>
+</body>
+</html>
