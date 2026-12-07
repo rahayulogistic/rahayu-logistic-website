@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemesanan Online - Rahayu Logistic</title>
+<style>
+:root {
+  --navy: #071a38;
+  --gold: #c9a34a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 14px;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  color: #17243a;
+}
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #00000012;
+}
+header {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 30px 18px;
+  border-bottom: 5px solid var(--gold);
+}
+header h1 {
+  margin: 0 0 12px;
+  font-size: 27px;
+}
+header h2 {
+  color: var(--gold);
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+header p { margin: 0; }
+.content { padding: 24px 20px; }
+h3 { font-size: 22px; margin-top: 0; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 17px 0 8px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd2dc;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+}
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.wa1 { background: #168b58; }
+.wa2 { background: #087f75; }
+.note {
+  font-size: 13px;
+  color: #667085;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.back {
+  display: block;
+  text-align: center;
+  margin: 25px 0 5px;
+  color: var(--navy);
+  font-weight: bold;
+}
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 17px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<header>
+  <h1>PEMESANAN ONLINE</h1>
+  <h2>RAHAYU LOGISTIC</h2>
+  <p>Fast • Safe • Trusted</p>
+</header>
+
+<div class="content">
+<h3>Formulir Pemesanan Pengiriman</h3>
+<p>Silakan lengkapi data berikut untuk pemesanan jasa pengiriman Anda.</p>
+
+<form id="formPesanan">
+
+<label>Nama Pelanggan</label>
+<input id="nama" type="text" placeholder="Masukkan nama Anda" required>
+
+<label>Nomor WhatsApp Pelanggan</label>
+<input id="telepon" type="tel" placeholder="Contoh: 081234567890" required>
+
+<label>Lokasi Penjemputan Barang</label>
+<textarea id="asal" placeholder="Alamat lengkap penjemputan" required></textarea>
+
+<label>Lokasi Tujuan Pengiriman</label>
+<textarea id="tujuan" placeholder="Alamat lengkap tujuan" required></textarea>
+
+<label>Pilihan Unit Kendaraan</label>
+<select id="kendaraan" required>
+<option value="">Pilih kendaraan</option>
+<option>BlindVan</option>
+<option>Pickup Box</option>
+<option>Pickup Bak</option>
+<option>CDE Bak</option>
+<option>CDE Box</option>
+<option>CDD Bak</option>
+<option>CDD Box</option>
+</select>
+
+<label>Jenis Barang</label>
+<input id="barang" type="text" placeholder="Contoh: elektronik, furniture, bahan bangunan" required>
+
+<label>Jumlah / Perkiraan Muatan</label>
+<input id="muatan" type="text" placeholder="Contoh: 10 dus atau 500 kg">
+
+<label>Tanggal Pengiriman</label>
+<input id="tanggal" type="date" required>
+
+<label>Catatan Tambahan</label>
+<textarea id="catatan" placeholder="Tuliskan keterangan tambahan jika ada"></textarea>
+
+<button class="wa1" type="button" onclick="kirimPesanan('6281563400823')">
+KIRIM PESANAN - WHATSAPP 1
+</button>
+
+<button class="wa2" type="button" onclick="kirimPesanan('6282114346883')">
+KIRIM PESANAN - WHATSAPP 2
+</button>
+
+</form>
+
+<p class="note">
+Dengan menekan tombol WhatsApp, data pemesanan akan disiapkan dan dikirim melalui aplikasi WhatsApp setelah Anda menekan tombol kirim di WhatsApp.
+</p>
+
+<a class="back" href="index.html">← Kembali ke Beranda</a>
+</div>
+
+<footer>
+© Rahayu Logistic • Fast • Safe • Trusted
+</footer>
+</div>
+
+<script>
+function kirimPesanan(nomor) {
+  const form = document.getElementById("formPesanan");
+
+  if (!form.reportValidity()) return;
+
+  const ambil = id => document.getElementById(id).value;
+
+  const pesan =
+`HALO RAHAYU LOGISTIC, SAYA INGIN MEMESAN JASA PENGIRIMAN.
+
+DATA PELANGGAN
+Nama: ${ambil("nama")}
+Nomor WhatsApp: ${ambil("telepon")}
+
+DETAIL PENGIRIMAN
+Penjemputan: ${ambil("asal")}
+Tujuan: ${ambil("tujuan")}
+Kendaraan: ${ambil("kendaraan")}
+Jenis barang: ${ambil("barang")}
+Muatan: ${ambil("muatan")}
+Tanggal: ${ambil("tanggal")}
+Catatan: ${ambil("catatan")}
+
+Mohon informasi lebih lanjut. Terima kasih.`;
+
+  window.open(
+    "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
